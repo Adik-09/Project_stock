@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Stock Market Overview{% endblock %}
+{% block head %}
+    {{ block.super }}  {# keep everything already inside <head> of base.html #}
+    <link rel="stylesheet" href="{% static 'stock.css' %}" />
+{% endblock %}
+
+
+{% block content %}
+    <form method="post" class="mb-8"> {# Added mb-8 for spacing #}
+        {% csrf_token %}
+        <input type="text" name="stock_tic" placeholder="Enter stock ticker symbol (e.g., AAPL)" class="flex-grow"> {# Added type="text" and flex-grow #}
+        <button type="submit">Search Stock</button>
+    </form>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"> {# Added lg:grid-cols-2 for larger screens #}
+
+            <div class="card">
+                <h3 class="section-title text-gray-800 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-green-500 mr-2">
+                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm.53 5.47a.75.75 0 0 0-1.06 0l-3 3a.75.75 0 1 0 1.06 1.06l1.72-1.72v5.69a.75.75 0 0 0 1.5 0v-5.69l1.72 1.72a.75.75 0 1 0 1.06-1.06l-3-3Z" clip-rule="evenodd" />
+                    </svg>
+                    Top Gainers
+                </h3>
+                <ul class="space-y-2 mt-4">
+                    {% for g in top_gainer %}
+                    <li class="stock-item">
+                        <span class="font-semibold text-gray-700">{{g.Company_name}}</span>
+                        <span class="pill-green">
+                            +{{g.change_percent}}%
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M10 17a.75.75 0 0 1-.75-.75V5.612L6.22 8.67a.75.75 0 0 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1-1.06 1.06L10.75 5.612V16.25A.75.75 0 0 1 10 17Z" clip-rule="evenodd" /></svg>
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title text-gray-800 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-red-500 mr-2">
+                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-.53 14.03a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06l-1.72 1.72V8.25a.75.75 0 0 0-1.5 0v5.69l-1.72-1.72a.75.75 0 0 0-1.06 1.06l3 3Z" clip-rule="evenodd" />
+                    </svg>
+                    Top Losers
+                </h3>
+                <ul class="space-y-2 mt-4">
+                    {% for l in top_losser %}
+                    <li class="stock-item">
+                        <span class="font-semibold text-gray-700">{{l.Company_name}}</span>
+                        <span class="pill-red">
+                            {{l.change_percent}}%
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .75.75v10.638l3.03-3.03a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 12.47a.75.75 0 1 1 1.06-1.06l3.03 3.03V3.75A.75.75 0 0 1 10 3Z" clip-rule="evenodd" /></svg>
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </section>
+
+        <section class="card mt-10">
+            <h3 class="section-title text-gray-800">Market Overview</h3>
+            <div class="overflow-x-auto">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Company</th>
+                            <th>Price</th>
+                            <th>Change (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tic in data_dict %}
+                          <tr>
+                              <td class="font-bold text-gray-800"> <a href="/stock_chart/{{tic.ticker}}/">{{tic.ticker}}</a></td>
+                              <td><a href="/stock_chart/{{tic.ticker}}/">{{tic.Company_name}}</a></td>
+                              <td>${{tic.closing_price}}</td>
+                              <td>
+                                {% if tic.change_percent > 0 %}
+                                <span class="pill-green">+{{tic.change_percent}}%</span>
+                                {% else %}
+                                <span class="pill-red">{{tic.change_percent}}%</span>
+                                {% endif %}
+                              </td>
+                          </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+{% endblock content %}

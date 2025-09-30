@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Stock Prediction Result{% endblock %}
+{% block head %}
+{{block.super}}
+<link rel="stylesheet" href="{% static 'predict.css' %}" />
+{% endblock %}
+
+{% block content %}
+<header class="hero-section text-white py-8 mb-8"> {# Reduced padding and margin-bottom #}
+    <div class="container mx-auto text-center px-6">
+        <h2 class="hero-title text-3xl">💬 Stock Prediction Result</h2> {# Adjusted title size #}
+    </div>
+</header>
+
+<div class="card max-w-lg mx-auto p-6"> {# Using the existing card style #}
+    {% if error %}
+        <div class="error-message"> {# Applied new error-message class #}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 mr-2">
+                <path fill-rule="evenodd" d="M9.401 3.003c1.155-1.353 3.14-.12 3.14-.12s1.984-1.233 3.14.12L19.5 7.275c1.154 1.353.264 3.265-1.45 3.265h-2.105c-.47 0-.933.167-1.296.47l-1.096.933A7.5 7.5 0 0 0 12 15.006c-.773 0-1.5-.183-2.148-.517l-1.096-.933a2.25 2.25 0 0 0-1.296-.47H5.95c-1.714 0-2.604-1.912-1.45-3.265L9.4 3.003ZM12 18.75a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-.75-2.25a.75.75 0 0 1 1.5 0V12a.75.75 0 0 1-1.5 0v4.5Zm.75-8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
+            </svg>
+             {{ error }}
+        </div>
+    {% else %}
+        <div class="space-y-4 text-gray-700">
+            <div class="prediction-title"> {# Applied new prediction-title class #}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 9a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h3.75a.75.75 0 0 0 .75-.75V9Z" clip-rule="evenodd" />
+                </svg>
+                Prediction for {{ ticker }}
+            </div>
+            
+            <div class="prediction-item"> {# Applied new prediction-item class #}
+                <span class="prediction-label">Current Price:</span> 
+                <span class="prediction-value text-green-600">${{ current_price }}</span>
+            </div>
+            <div class="prediction-item">
+                <span class="prediction-label">Predicted Price:</span> 
+                <span class="prediction-value text-blue-600">${{ predicted_price }}</span>
+            </div>
+            <div class="prediction-item">
+                <span class="prediction-label">Predicted Return:</span> 
+                <span class="prediction-value">
+                {% if predicted_return > 0 %}
+                    <span class="pill-green">+{{ predicted_return }}%</span>
+                {% else %}
+                    <span class="pill-red">{{ predicted_return }}%</span>
+                {% endif %}
+                </span>
+            </div>
+            <div class="prediction-item">
+                <span class="prediction-label">Investment Signal:</span> 
+                <span class="prediction-value">
+                {% if signal == "Buy" %}
+                    <span class="pill-green"> {# Applied new pill-green class #}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                            <path fill-rule="evenodd" d="M10 17a.75.75 0 0 1-.75-.75V5.612L6.22 8.67a.75.75 0 0 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1-1.06 1.06L10.75 5.612V16.25A.75.75 0 0 1 10 17Z" clip-rule="evenodd" />
+                        </svg>
+                        {{ signal }}
+                    </span>
+                {% elif signal == "Sell" %}
+                    <span class="pill-red"> {# Applied new pill-red class #}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                            <path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .75.75v10.638l3.03-3.03a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 12.47a.75.75 0 1 1 1.06-1.06l3.03 3.03V3.75A.75.75 0 0 1 10 3Z" clip-rule="evenodd" />
+                        </svg>
+                        {{ signal }}
+                    </span>
+                {% else %}
+                    <span class="pill-gray"> {# Applied new pill-gray class #}
+                        {{ signal }}
+                    </span>
+                {% endif %}
+                </span>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

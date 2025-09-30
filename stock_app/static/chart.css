@@ -1,0 +1,40 @@
+/* Chart Page Styling */
+
+.chart-container {
+    text-align: center;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    max-width: 900px;
+}
+
+.chart-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    padding: 1rem;
+}
+
+.chart-img {
+    border-radius: 0.75rem;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #e2e8f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}

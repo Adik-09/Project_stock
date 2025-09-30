@@ -1,0 +1,175 @@
+/* predict.css */
+
+/* General Card Styling for the prediction result */
+.card {
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* More rounded corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Stronger, softer shadow */
+    padding: 2.5rem; /* Increased padding */
+    border: 1px solid #e2e8f0; /* Subtle border */
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Slight lift effect on hover */
+}
+
+/* Prediction Result specific styles */
+.prediction-title {
+    font-size: 2.25rem; /* Larger title for emphasis */
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the title and icon */
+    letter-spacing: -0.025em;
+}
+
+.prediction-title svg {
+    color: #2563eb; /* Blue icon */
+    margin-right: 0.75rem;
+}
+
+.prediction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #e2e8f0; /* Dashed separator */
+}
+
+.prediction-item:last-child {
+    border-bottom: none; /* No border for the last item */
+}
+
+.prediction-label {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 1.1rem;
+}
+
+.prediction-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Specific colors for price, return, and signal */
+.text-green-600 { color: #10b981; } /* Tailwind green-600 */
+.text-blue-600 { color: #2563eb; } /* Tailwind blue-600 */
+.text-red-600 { color: #ef4444; }   /* Tailwind red-600 */
+
+/* Pills for return and signal */
+.pill-green {
+    background-color: #ecfdf5; /* Light green background */
+    color: #047857; /* Darker green text */
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px; /* Fully rounded */
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #a7f3d0;
+}
+
+.pill-red {
+    background-color: #fef2f2; /* Light red background */
+    color: #b91c1c; /* Darker red text */
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #fecaca;
+}
+
+.pill-gray {
+    background-color: #f9fafb; /* Light gray background */
+    color: #4b5563; /* Darker gray text */
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+}
+
+.pill-green svg, .pill-red svg {
+    margin-right: 0.4rem;
+}
+
+
+/* Error Message Styling */
+.error-message {
+    background-color: #fee2e2; /* Light red background */
+    color: #dc2626; /* Darker red text */
+    border: 1px solid #ef4444;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.error-message svg {
+    color: #dc2626;
+    margin-right: 0.75rem;
+}
+
+/* Back to Dashboard Button */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2563eb; /* Blue button */
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 2.5rem; /* Increased margin-top */
+    width: auto; /* Allow button to size naturally */
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8; /* Darker blue on hover */
+    transform: translateY(-2px);
+}
+
+.btn-primary svg {
+    margin-right: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .card {
+        padding: 1.5rem;
+    }
+
+    .prediction-title {
+        font-size: 1.75rem;
+        flex-direction: column; /* Stack title and icon on small screens */
+        margin-bottom: 1rem;
+    }
+
+    .prediction-title svg {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .prediction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.5rem 0;
+    }
+
+    .prediction-label {
+        margin-bottom: 0.25rem;
+    }
+}
